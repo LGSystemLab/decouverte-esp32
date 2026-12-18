@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ESP32 · Découverte</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="brand">
+        <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+          <rect x="6" y="6" width="24" height="24" rx="5" fill="currentColor"/>
+          <path d="M12 2v4m6-4v4m6-4v4M12 30v4m6-4v4m6-4v4M2 12h4m-4 6h4m-4 6h4m24-12h4m-4 6h4m-4 6h4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M11 19h4l3-7 3 12 2-5h3" stroke="#14201e" stroke-width="2" fill="none" stroke-linejoin="round"/>
+        </svg>
+        <b>ESP32</b><span>Découverte</span>
+      </div>
+      <div id="state" class="pill" role="status">Synchronisation</div>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="offline" role="alert" hidden></p>
+    <noscript>Active JavaScript pour afficher les informations de la carte.</noscript>
+    <section id="setup" hidden>
+      <p class="eyebrow">Première connexion</p>
+      <h1>Connexion Wi-Fi</h1>
+      <p class="intro">Choisis le réseau 2,4 GHz que l’ESP32 doit rejoindre.</p>
+      <div class="layout setup">
+        <section class="panel">
+          <div class="row"><h2>Réseaux à proximité</h2>
+            <button type="button" class="secondary" id="scan">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 4v6h-6M3 20v-6h6M5 8a8 8 0 0 1 15-1l1 3M3 14l1 3a8 8 0 0 0 15-1"/></svg>
+              Scanner
+            </button>
+          </div>
+          <p id="scanText" role="status" class="hint">Recherche en cours…</p>
+          <div id="networks"></div>
+          <p class="footnote">Réseau masqué ou absent de la liste ? Saisis son nom dans le formulaire.</p>
+        </section>
+        <form class="panel" id="form" autocomplete="off" method="post">
+          <h2>Paramètres du réseau</h2>
+          <fieldset id="fields">
+            <label for="ssid">Nom du réseau (SSID)</label>
+            <input id="ssid" required maxlength="32" autocapitalize="off" spellcheck="false" placeholder="Nom du Wi-Fi">
+            <label for="password">Mot de passe Wi-Fi</label>
+            <div class="password">
+              <input id="password" type="password" minlength="8" maxlength="63" autocomplete="new-password" required>
+              <button id="show" type="button" aria-controls="password">Afficher</button>
+            </div>
+            <label class="check"><input type="checkbox" id="open"> Réseau ouvert sans mot de passe</label>
+            <details id="advanced">
+              <summary>Paramètres avancés</summary>
+              <label for="hostname">Nom d’hôte</label>
+              <input id="hostname" value="esp32-decouverte" maxlength="32" required autocapitalize="off" spellcheck="false">
+              <label class="check"><input type="checkbox" id="dhcp" checked> Adresse IP automatique (DHCP)</label>
+              <fieldset id="manual" hidden disabled>
+                <label for="ip">Adresse IP</label><input id="ip" inputmode="decimal" required>
+                <label for="gateway">Passerelle</label><input id="gateway" inputmode="decimal" required>
+                <label for="subnet">Masque</label><input id="subnet" inputmode="decimal" value="255.255.255.0" required>
+                <label for="primaryDNS">DNS principal</label><input id="primaryDNS" inputmode="decimal" required>
+                <label for="secondaryDNS">DNS secondaire (facultatif)</label><input id="secondaryDNS" inputmode="decimal">
+              </fieldset>
+            </details>
+          </fieldset>
+          <p id="feedback" role="status" tabindex="-1" hidden></p>
+          <button type="submit" class="primary" id="submit">Tester et enregistrer <span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+    </section>
+    <section id="dashboard" hidden>
+      <p class="eyebrow" id="host"></p>
+      <h1>Tableau de bord</h1>
+      <p class="intro">Suivi en direct de la carte, toutes les deux secondes.</p>
+      <div class="layout">
+        <section class="panel counter">
+          <div class="row"><h2>Compteur du cœur 1</h2><span class="live" id="live">1 Hz</span></div>
+          <div class="reading"><strong id="ticks">—</strong> cycles</div>
+          <svg class="trace" viewBox="0 0 500 76" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 10H500M0 38H500M0 66H500" stroke="#354341" stroke-dasharray="3 5"/>
+            <polyline id="line" points="" fill="none" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <div class="hint">Un cycle par seconde, même pendant une requête Web.</div>
+        </section>
+        <section class="panel">
+          <h2>Réseau local</h2>
+          <dl>
+            <div><dt>Wi-Fi</dt><dd id="network"></dd></div>
+            <div><dt>Signal</dt><dd id="signal"></dd></div>
+            <div><dt>Adresse IP</dt><dd id="localIp"></dd></div>
+            <div><dt>En service depuis</dt><dd id="uptime"></dd></div>
+          </dl>
+        </section>
+        <section class="panel">
+          <h2>Ressources</h2>
+          <label for="ramBar">Mémoire vive utilisée <span id="ram"></span></label>
+          <progress id="ramBar" max="100"></progress>
+          <label for="fsBar">LittleFS utilisé <span id="fs"></span></label>
+          <progress id="fsBar" max="100"></progress>
+          <div class="hint" id="free"></div>
+        </section>
+        <section class="panel">
+          <h2>Réserve de mémoire</h2>
+          <dl>
+            <div><dt>Minimum libre</dt><dd id="minimum"></dd></div>
+            <div><dt>Plus grand bloc</dt><dd id="block"></dd></div>
+            <div><dt id="webName"></dt><dd id="webStack"></dd></div>
+            <div><dt id="mainName"></dt><dd id="mainStack"></dd></div>
+          </dl>
+          <div class="hint">Pour chaque tâche, la plus petite marge de pile observée.</div>
+        </section>
+      </div>
+    </section>
+    <footer><span>ESP32 · Double cœur</span><span id="firmware"></span></footer>
+  </main>
+</body>
+</html>

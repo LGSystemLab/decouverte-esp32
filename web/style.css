@@ -1,0 +1,104 @@
+:root {
+  color-scheme: dark;
+  --bg: #0e1316;
+  --panel: #181f23;
+  --line: #334046;
+  --muted: #a7b6be;
+  --mint: #89f0bf;
+  --blue: #a3bcff;
+  --warning: #ffce91;
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+  color: #f3f6f7;
+  background: var(--bg);
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, p, dl, dd, fieldset { margin: 0 }
+header { border-bottom: 1px solid var(--line) }
+.wrap { width: min(1056px, 91%); margin: auto }
+.bar, .brand, .row, dl div, footer, label, button, .pill, .check { display: flex; align-items: center; gap: .6rem }
+.bar, .row, dl div, footer, label { justify-content: space-between }
+.bar { min-height: 78px }
+.brand { font-size: 1.15rem; letter-spacing: -.025em }
+.brand b { font-size: 1.28rem }
+.brand svg, .live, .trace, .eyebrow, summary { color: var(--mint) }
+.pill, .live { font-size: .82rem; font-weight: 600 }
+.pill { border: 1px solid var(--line); padding: 6px 12px; border-radius: 2rem; color: var(--blue) }
+.pill::before { content: ""; width: 7px; height: 7px; background: currentColor; border-radius: 100% }
+.pill.good { color: var(--mint) }
+.pill.lost { color: var(--warning) }
+main { padding-top: clamp(30px,5vw,60px) }
+.eyebrow, dd, .reading strong, .live, label span, .network small { font-family: Consolas, "Liberation Mono", monospace; font-variant-numeric: tabular-nums }
+.eyebrow { font-size: .82rem; letter-spacing: .13em; text-transform: uppercase; overflow-wrap: anywhere }
+h1 { font-size: clamp(2rem,5vw,3rem); letter-spacing: -.045em; line-height: 1.15; margin: 9px 0 }
+h2 { font-size: 1.13rem; letter-spacing: -.018em; line-height: 1.35 }
+.intro, dt, footer, .footnote, .brand span, .hint, .reading, .network small { color: var(--muted) }
+.intro { margin-bottom: 29px }
+.layout { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 18px }
+.setup { grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start }
+.panel { background: var(--panel); border: 1px solid var(--line); padding: clamp(18px,3vw,28px); border-radius: 18px; min-width: 0 }
+.counter { background: linear-gradient(115deg,#182b28,#161f23); border-color: #305045 }
+.reading { margin-top: 20px; font-size: .92rem }
+.reading strong { font-size: clamp(2.4rem,5vw,3.8rem); color: var(--mint); letter-spacing: -.045em; line-height: 1.2; overflow-wrap: anywhere }
+.trace { width: 100%; height: 75px; margin-top: 10px; display: block }
+dl { margin-top: 14px }
+dl div { padding: 9px 0; font-size: .94rem }
+dl div + div, .footnote { border-top: 1px solid var(--line) }
+dd { text-align: right; overflow-wrap: anywhere }
+dt { flex-shrink: 0 }
+label { font-size: .93rem; margin: 21px 0 7px; flex-wrap: wrap }
+label span { color: var(--muted) }
+progress { appearance: none; width: 100%; height: 9px; overflow: hidden; border: 0; border-radius: 8px; background: var(--line); accent-color: var(--mint) }
+progress::-webkit-progress-bar { background: var(--line) }
+progress::-webkit-progress-value { background: var(--mint); border-radius: 8px }
+#fsBar::-webkit-progress-value { background: var(--blue) }
+.hint, .footnote, footer { font-size: .86rem }
+.hint, .footnote { margin-top: 15px }
+.footnote { padding-top: 18px }
+button, summary, .check, input[type=checkbox] { cursor: pointer }
+button, input { font: inherit; border-radius: 10px; border: 1px solid transparent; color: inherit; background: none; min-height: 46px }
+button { font-weight: 600; justify-content: center; padding: 0 14px }
+button:hover:not(:disabled) { background: #29383c }
+button:disabled, input:disabled { opacity: .58; cursor: default }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
+input:not([type=checkbox]) { padding: 9px 12px; width: 100%; background: var(--bg); border-color: #536269 }
+input[type=checkbox] { width: 18px; height: 18px; margin: 0; min-height: 0; accent-color: var(--mint) }
+input::placeholder { color: #98a7af }
+fieldset { padding: 0; min-inline-size: 0; border: none }
+.check { justify-content: start; margin: 12px 0; font-size: .88rem; min-height: 32px }
+.password { position: relative }
+.password input { padding-right: 90px !important }
+.password button { position: absolute; top: 0; right: 0; font-size: .87rem; color: var(--mint) }
+details { border-top: 1px solid var(--line); margin-top: 16px }
+summary { font-size: .94rem; padding: 16px 0 4px }
+.primary { width: 100%; color: #10261f; background: var(--mint); margin-top: 21px; padding: 10px }
+.primary span { margin-left: 4px; font-size: 1.3rem }
+.primary:hover:not(:disabled) { background: #adfad6 }
+.secondary { border-color: #495b63; min-height: 42px; font-size: .9rem; color: var(--mint); padding: 0 12px }
+#networks { max-height: 358px; overflow-y: auto; margin: 10px -6px 0; padding: 6px }
+.network { gap: 14px; width: 100%; justify-content: start; text-align: left; padding: 10px; min-height: 65px }
+.network[aria-pressed=true] { border-color: var(--mint); background: #1c332d }
+.network span { min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap }
+.network small { display: block; font-size: .79rem; font-weight: 400 }
+.bars { display: flex; gap: 3px; align-items: end }
+.bars i { width: 4px; height: 6px; border-radius: 1px; background: var(--line) }
+.bars i:nth-child(2) { height: 11px }
+.bars i:nth-child(3) { height: 16px }
+.bars i:nth-child(4) { height: 21px }
+.bars i.on { background: var(--mint) }
+#feedback, #offline { background: #1e342f; color: var(--mint); margin-top: 15px; padding: 13px; font-size: .95rem; border-radius: 9px; overflow-wrap: anywhere }
+#offline, #feedback.warn { color: var(--warning); background: #382d23 }
+#offline { margin: 0 0 24px }
+footer { margin: 24px 0; padding: 16px 0; gap: 10px; flex-wrap: wrap }
+@media (max-width: 760px) {
+  .layout { grid-template-columns: minmax(0,1fr); gap: 14px }
+  .wrap { max-width: 550px }
+  .bar { min-height: 68px }
+  .brand { gap: 7px }
+  .brand span { display: none }
+  #networks { max-height: 218px }
+  .pill { font-size: .77rem; padding: 6px 9px }
+  .intro { margin-bottom: 21px }
+  .row, dl div { flex-wrap: wrap }
+  h2 { font-size: 1.04rem }
+}
